@@ -1,2 +1,1 @@
-# Data-Analytics-Portfolio
-Data Analytics portfolio projects using Microsoft Excel, SQL, and Power BI.
+![Project Banner](GitHub_Portfolio_Thumbnail_Under1MB.png)

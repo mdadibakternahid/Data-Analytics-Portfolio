@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="Ecommerce_Practice.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="3"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="1337"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="Product_Master" custom_title="0" dock_id="2" table="4,14:mainProduct_Master"/><dock_state state="000000ff00000000fd00000001000000020000000000000000fc0100000002fb000000160064006f0063006b00420072006f00770073006500310100000000ffffffff0000000000000000fb000000160064006f0063006b00420072006f00770073006500320100000000ffffffff0000011700ffffff000000000000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings/></tab_browse><tab_sql><sql name="SQL 1">-- ১. টেবিল তৈরি (Create Tables)
+DROP TABLE IF EXISTS Sales_Orders;
+DROP TABLE IF EXISTS Product_Master;
+
+CREATE TABLE Product_Master (
+    Product_Code VARCHAR(10) PRIMARY KEY,
+    Product_Name VARCHAR(50),
+    Category VARCHAR(30),
+    Unit_Cost INT,
+    Selling_Price INT,
+    Supplier_Name VARCHAR(50)
+);
+
+CREATE TABLE Sales_Orders (
+    Order_ID VARCHAR(10) PRIMARY KEY,
+    Order_Date DATE,
+    City VARCHAR(30),
+    Product_Code VARCHAR(10),
+    Quantity INT,
+    FOREIGN KEY (Product_Code) REFERENCES Product_Master(Product_Code)
+);
+
+-- ২. Product_Master টেবিলে ডেটা ইনসার্ট (Insert Products)
+INSERT INTO Product_Master VALUES
+('P-101', 'Wireless Mouse', 'Electronics', 450, 650, 'TechZone BD'),
+('P-102', 'Mechanical Keyboard', 'Electronics', 1800, 2500, 'TechZone BD'),
+('P-103', 'Smart Watch', 'Electronics', 2300, 3200, 'GadgetWorld'),
+('P-104', 'Cotton T-Shirt', 'Fashion', 500, 850, 'StyleHub'),
+('P-105', 'Leather Bag', 'Fashion', 1200, 1800, 'LeatherCraft'),
+('P-106', 'USB-C Hub', 'Electronics', 750, 1100, 'GadgetWorld'),
+('P-107', 'Running Shoes', 'Fashion', 1500, 2200, 'StepUp BD'),
+('P-108', 'Bluetooth Speaker', 'Electronics', 1050, 1500, 'SoundMax'),
+('P-109', 'Denim Jeans', 'Fashion', 950, 1400, 'StyleHub'),
+('P-110', 'Power Bank', 'Electronics', 850, 1200, 'GadgetWorld');
+
+-- ৩. Sales_Orders টেবিলে ডেটা ইনসার্ট (Insert Orders)
+INSERT INTO Sales_Orders VALUES
+('ORD-501', '2026-12-01', 'Dhaka', 'P-101', 3),
+('ORD-502', '2026-12-01', 'Chittagong', 'P-104', 4),
+('ORD-503', '2026-12-02', 'Sylhet', 'P-103', 1),
+('ORD-504', '2026-12-02', 'Dhaka', 'P-102', 2),
+('ORD-505', '2026-12-03', 'Khulna', 'P-105', 2),
+('ORD-506', '2026-12-03', 'Rajshahi', 'P-106', 3),
+('ORD-507', '2026-12-04', 'Dhaka', 'P-107', 2),
+('ORD-508', '2026-12-04', 'Chittagong', 'P-108', 2),
+('ORD-509', '2026-12-05', 'Barishal', 'P-110', 3),
+('ORD-510', '2026-12-05', 'Dhaka', 'P-109', 2),
+('ORD-511', '2026-12-06', 'Sylhet', 'P-101', 5),
+('ORD-512', '2026-12-06', 'Rangpur', 'P-104', 3),
+('ORD-513', '2026-12-07', 'Dhaka', 'P-103', 2),
+('ORD-514', '2026-12-07', 'Khulna', 'P-108', 1),
+('ORD-515', '2026-12-08', 'Chittagong', 'P-105', 1),
+('ORD-516', '2026-12-08', 'Rajshahi', 'P-102', 1),
+('ORD-517', '2026-12-09', 'Dhaka', 'P-110', 4),
+('ORD-518', '2026-12-09', 'Sylhet', 'P-107', 1),
+('ORD-519', '2026-12-10', 'Barishal', 'P-106', 2),
+('ORD-520', '2026-12-10', 'Dhaka', 'P-101', 4);</sql><sql name="SQL 2">SELECT s.Order_ID, p.Product_Name, (s.Quantity * p.Selling_Price) AS Revenue,
+       CASE 
+           WHEN (s.Quantity * p.Selling_Price) &gt;= 4000 THEN 'High Value'
+           ELSE 'Standard'
+       END AS Order_Category
+FROM Sales_Orders s
+INNER JOIN Product_Master p ON s.Product_Code = p.Product_Code;
+
+</sql><current_tab id="1"/></tab_sql></sqlb_project>

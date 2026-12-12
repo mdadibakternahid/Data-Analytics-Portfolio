@@ -1,1 +1,1 @@
-![Project Banner](GitHub_Portfolio_Thumbnail_Under1MB.png)
+GitHub_Portfolio_Thumbnail_Under1MB.png)

@@ -1,1 +1,1 @@
-GitHub_Portfolio_Thumbnail_Under1MB.png)
+![Uploading thumbnail3.png…]()
